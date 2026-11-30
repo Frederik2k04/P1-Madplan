@@ -59,10 +59,20 @@ int guide_step = 1;
 
 printf("Content-Type: text/html; charset=utf-8\n\n");
 printf("<style>\n");
-printf("body { padding-bottom: 60px; }\n");
+printf("body { margin: 0; padding: 10px 10px 70px 10px; font-family: Arial, sans-serif; color: #222222; }\n");
+printf("h2 { margin-top: 0; color: #388e3c; }\n");
+printf("table { width: 100%%; border-collapse: collapse; }\n");
+printf("th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2eadd; }\n");
+printf("th { background-color: #eff7ec; }\n");
+printf("form { display: inline-block; margin-right: 10px; }\n");
+printf("select { padding: 8px; font-size: 15px; border-radius: 6px; }\n");
+printf("button { padding: 10px 20px; font-size: 15px; color: white; background-color: #4CAF50; border: none; border-radius: 5px; cursor: pointer; }\n");
+printf("button:hover { background-color: #388E3C; }\n");
+printf(".bund { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background-color: white; border-top: 1px solid #e2eadd; }\n");
 printf(".back { position: fixed; bottom: 10px; left: 10px; }\n");
 printf(".next { position: fixed; bottom: 10px; right: 10px; }\n");
 printf("</style>\n");
+printf("<div class='bund'></div>\n");
 
     if (getenv("QUERY_STRING") == NULL) {
         printf("<p>No input was received.</p>\n");

@@ -178,3 +178,43 @@
 .lager-form button:hover {
   background-color: #388E3C;
 }
+
+.beregn-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.beregn-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: bold;
+}
+
+.beregn-form select,
+.beregn-form input {
+  padding: 8px;
+  font-size: 15px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+}
+
+.beregn-form button {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: white;
+  background-color: #4CAF50;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.beregn-form button:hover {
+  background-color: #388E3C;
+}
+
+.resultat-kort {
+  margin-top: 20px;
+}

@@ -35,30 +35,47 @@ int main(void)
         }
     }
 
-    file = fopen("data/stock.txt", "w");
+    if (position == 0) {
+        file = fopen("data/stock.txt", "r");
+
+    if (file !=NULL) {
+        while (fscanf(file, "%d %d", &item_id, &amount) == 2) {
+    if (item_id >= 1 && item_id <=MAX_ITEMS) {
+        stock[item_id] = amount;
+        }
+        }
+    fclose(file);
+        }
+        } else {file = fopen("data/stock.txt", "w");
+    
 
     if (file == NULL) {
         printf("<p>The home storage could not be saved.</p>\n");
         return 0;
-    }
+        }
 
     for (int id = 1; id <= MAX_ITEMS; id = id + 1) {
         if (stock[id] > 0) {
             fprintf(file, "%d %d\n", id, stock[id]);
         }
-    }
+        }
 
     fclose(file);
+        }
 
-    printf("<h2>Saved home storage</h2>\n<ul>\n");
+       printf("<link rel='stylesheet' href='/web/style.css'>\n");
+    printf("<body style='background-color: white;'>\n");
 
     for (int id = 1; id <= MAX_ITEMS; id = id + 1) {
         if (stock[id] > 0) {
-            printf("<li>%s: %d %s</li>\n", items[id].name, stock[id], items[id].unit);
+            printf("<div class='vare'>\n");
+            printf("<div><h3>%s</h3><p>In stock</p></div>\n", items[id].name);
+            printf("<strong>%d %s</strong>\n", stock[id], items[id].unit);
+            printf("</div>\n");
         }
     }
 
     printf("</ul>\n");
 
     return 0;
-}
+        }

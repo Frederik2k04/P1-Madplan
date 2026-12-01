@@ -8,23 +8,23 @@
 </head>
 <body>
   <nav aria-label="Hovedmenu">
-    <a href="index.html">Forside</a>
-    <a href="opskrift.html">Opskrift</a>
-    <a href="lager.html">Hjemmelager</a>
-    <a href="resultat.html">Resultat</a>
+    <a href="index.html">Homepage</a>
+    <a href="opskrift.html">Recipes</a>
+    <a href="lager.html">Homestorage</a>
+    <a href="resultat.html">calculate</a>
   </nav>
  <main>
         <section class="lager-header">
       <div>
-        <p class="lager-kategori">Resultat</p>
-        <h1>Beregn dine indkøb</h1>
-        <p>Vælg en ret, og se hvad den koster i hver butik.</p>
+        <p class="lager-kategori">Result</p>
+        <h1>Calculate your groceries</h1>
+        <p>Choose a recipe, and see how much it cost in every store.</p>
       </div>
     </section>
 
     <section class="lager-kort">
     <form class="beregn-form" action="/cgi-bin/mealplan.cgi" method="get" target="result">
-      <label>Opskrift
+      <label>Recipe
         <select name="recipe">
           <option value="1">Pasta with meat sauce</option>
           <option value="2">Rice with chicken, broccoli and soy sauce</option>
@@ -33,15 +33,15 @@
           <option value="5">Caesar salad with chicken</option>
         </select>
       </label>
-      <label>Antal personer <input name="people" type="number" min="1" max="100" value="2"></label>
+      <label>Number of people <input name="people" type="number" min="1" max="100" value="2"></label>
       <label>Budget (kr.) <input name="budget" type="number" min="0" max="10000" value="500"></label>
-      <label>Krydderier
+      <label>Spices
         <select name="spices">
-          <option value="1">Køb krydderier</option>
-          <option value="0">Har krydderier hjemme</option>
+          <option value="1">Buy spices</option>
+          <option value="0">Have spices at home</option>
         </select>
       </label>
-      <button type="submit">Beregn</button>
+      <button type="submit">Calculate</button>
         </form>
     </section>
 

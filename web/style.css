@@ -135,86 +135,48 @@
 
   .budget {
     width: 100%;
+
+    }
   }
+.lager-dropdown {
+  margin-top: 20px;
+  margin-bottom: 20px;
 }
+
+.lager-dropdown summary {
+  cursor: pointer;
+  font-size: 20px;
+}
+
 .lager-form {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  margin-top: 20px;
 }
 
 .lager-form label {
   display: flex;
   justify-content: space-between;
-  align-items: center;
 }
 
 .lager-form input {
   width: 100px;
-  padding: 8px;
-}
-.lager-dropdown summary {
-  cursor: pointer;
-  font-size: 22px;
-  font-weight: bold;
-  background-color: #e8f5e9;
-  padding: 15px;
-  border-radius: 8px;
 }
 
-.lager-dropdown form {
-  margin-top: 20px;
-}
 .lager-form button {
-  background-color: #4CAF50;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  padding: 12px;
-  font-size: 16px;
+  padding: 10px;
   cursor: pointer;
 }
-
-.lager-form button:hover {
-  background-color: #388E3C;
+.homepage {
+  font-size: 20px;
+  line-height: 1.6;
 }
 
-.beregn-form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 16px;
+.homepage section {
+  margin-bottom: 40px;
 }
 
-.beregn-form label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-weight: bold;
-}
-
-.beregn-form select,
-.beregn-form input {
-  padding: 8px;
-  font-size: 15px;
-  border: 1px solid #cccccc;
-  border-radius: 6px;
-}
-
-.beregn-form button {
-  padding: 10px 20px;
-  font-size: 16px;
-  color: white;
-  background-color: #4CAF50;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.beregn-form button:hover {
-  background-color: #388E3C;
-}
-
-.resultat-kort {
-  margin-top: 20px;
+.homepage li {
+  margin-bottom: 10px;
 }

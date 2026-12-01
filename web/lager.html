@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,141 +6,127 @@
   <title>Homestorage - Meal Planner</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <nav aria-label="Main menu">
     <a href="index.html">Homepage</a>
     <a href="opskrift.html">Recipes</a>
     <a href="lager.html">Homestorage</a>
-    <a href="resultat.html">Result</a>
+    <a href="resultat.html">Calculate</a>
   </nav>
 
   <main>
-    <section class="lager-header">
-      <div>
-        <p class="lager-kategori">Homestorage</p>
-        <h1>My storage</h1>
-        <p>Here you can keep track of what you have at home.</p>
-      </div>
+    <h1>My storage</h1>
+    <p>Here you can keep track of what you have at home.</p>
 
-      <div class="budget">
-        <span>Budget</span>
-        <strong>60 DKK</strong>
-      </div>
-    </section>
+    <h2>My ingredients</h2>
 
-    <section class="lager-kort">
-      <h2>My ingredients</h2>
+    <iframe name="saved" src="/cgi-bin/stock.cgi"
+      title="My ingredients" width="100%" height="250">
+    </iframe>
 
-     <iframe name="saved" src="/cgi-bin/stock.cgi" title="My ingredients" width="100%" height="400" style="border: none;"></iframe>
-    </section>
+    <details class="lager-dropdown">
+      <summary>Update my storage</summary>
 
-    <section class="lager-kort">
-      <details class="lager-dropdown">
-        <summary>Update my storage</summary>
+      <form class="lager-form" action="/cgi-bin/stock.cgi" method="get" target="saved">
 
-        <form class="lager-form" action="/cgi-bin/stock.cgi" method="get" target="saved">
+        <label>Pasta (g)
+          <input name="1" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Pasta (g)
-            <input name="1" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Minced beef (g)
+          <input name="2" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Minced beef (g)
-            <input name="2" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Rice (g)
+          <input name="3" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Rice (g)
-            <input name="3" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Chicken breast (g)
+          <input name="4" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Chicken breast (g)
-            <input name="4" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Broccoli (g)
+          <input name="5" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Broccoli (g)
-            <input name="5" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Soy sauce (ml)
+          <input name="6" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Soy sauce (ml)
-            <input name="6" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Kidney beans, cooked (g)
+          <input name="7" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Kidney beans, cooked (g)
-            <input name="7" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Chopped tomatoes (g)
+          <input name="8" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Chopped tomatoes (g)
-            <input name="8" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Onions (g)
+          <input name="9" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Onions (g)
-            <input name="9" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Red bell pepper (pcs.)
+          <input name="10" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Red bell pepper (pcs.)
-            <input name="10" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Canned corn (g)
+          <input name="11" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Canned corn (g)
-            <input name="11" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Rapeseed oil (ml)
+          <input name="12" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Rapeseed oil (ml)
-            <input name="12" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Salt (g)
+          <input name="13" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Salt (g)
-            <input name="13" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Black pepper (g)
+          <input name="14" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Black pepper (g)
-            <input name="14" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Paprika (g)
+          <input name="15" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Paprika (g)
-            <input name="15" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Cumin (g)
+          <input name="16" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Cumin (g)
-            <input name="16" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Chili powder (g)
+          <input name="17" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Chili powder (g)
-            <input name="17" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Romaine lettuce (pcs.)
+          <input name="18" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Romaine lettuce (pcs.)
-            <input name="18" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Croutons (g)
+          <input name="19" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Croutons (g)
-            <input name="19" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Parmesan (g)
+          <input name="20" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Parmesan (g)
-            <input name="20" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Caesar dressing (ml)
+          <input name="21" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Caesar dressing (ml)
-            <input name="21" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Whole wheat pasta (g)
+          <input name="22" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Whole wheat pasta (g)
-            <input name="22" type="number" min="0" max="100000" value="0">
-          </label>
+        <label>Black beans, cooked (g)
+          <input name="23" type="number" min="0" max="100000" value="0">
+        </label>
 
-          <label>Black beans, cooked (g)
-            <input name="23" type="number" min="0" max="100000" value="0">
-          </label>
+        <button type="submit">Save</button>
+      </form>
+    </details>
 
-          <button type="submit">Save</button>
-        </form>
-
-      
-
-      </details>
-    </section>
-
-    <p class="lager-info">
+    <p>
       Click Save to save your storage. Your available ingredients
       will automatically be taken into account when calculating
       your shopping list on the Result page.

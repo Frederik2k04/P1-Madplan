@@ -1,56 +1,59 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resultat - Madplan</title>
-    <link rel="stylesheet" href="style.css">
+  <title>Calculate Groceries - Meal Planner</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <nav aria-label="Hovedmenu">
+  <nav aria-label="Main menu">
     <a href="index.html">Homepage</a>
     <a href="opskrift.html">Recipes</a>
     <a href="lager.html">Homestorage</a>
-    <a href="resultat.html">calculate</a>
+    <a href="resultat.html">Calculate</a>
   </nav>
- <main>
-        <section class="lager-header">
-      <div>
-        <p class="lager-kategori">Result</p>
-        <h1>Calculate your groceries</h1>
-        <p>Choose a recipe, and see how much it cost in every store.</p>
-      </div>
+
+  <main class="calculate-page">
+    <section>
+      <h1>Calculate your groceries</h1>
+      <p>Choose a recipe to see what your groceries will cost at each store.</p>
+
+      <form class="calculate-form" action="/cgi-bin/mealplan.cgi" method="get" target="result">
+        <p>
+          <label for="recipe">Recipe</label>
+          <select id="recipe" name="recipe">
+            <option value="1">Pasta with meat sauce</option>
+            <option value="2">Rice with chicken, broccoli and soy sauce</option>
+            <option value="3">Chilli con carne with rice</option>
+            <option value="4">Chilli sin carne with rice</option>
+            <option value="5">Caesar salad with chicken</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="people">Number of people</label>
+          <input id="people" name="people" type="number" min="1" max="100" value="2">
+        </p>
+
+        <p>
+          <label for="budget">Budget (kr.)</label>
+          <input id="budget" name="budget" type="number" min="0" max="10000" value="500">
+        </p>
+
+        <p>
+          <label for="spices">Spices</label>
+          <select id="spices" name="spices">
+            <option value="1">Buy spices</option>
+            <option value="0">Have spices at home</option>
+          </select>
+        </p>
+
+        <button type="submit">Calculate</button>
+      </form>
     </section>
-
-    <section class="lager-kort">
-    <form class="beregn-form" action="/cgi-bin/mealplan.cgi" method="get" target="result">
-      <label>Recipe
-        <select name="recipe">
-          <option value="1">Pasta with meat sauce</option>
-          <option value="2">Rice with chicken, broccoli and soy sauce</option>
-          <option value="3">Chilli con carne with rice</option>
-          <option value="4">Chilli sin carne with rice</option>
-          <option value="5">Caesar salad with chicken</option>
-        </select>
-      </label>
-      <label>Number of people <input name="people" type="number" min="1" max="100" value="2"></label>
-      <label>Budget (kr.) <input name="budget" type="number" min="0" max="10000" value="500"></label>
-      <label>Spices
-        <select name="spices">
-          <option value="1">Buy spices</option>
-          <option value="0">Have spices at home</option>
-        </select>
-      </label>
-      <button type="submit">Calculate</button>
-        </form>
-    </section>
-
-    <section class="lager-kort resultat-kort">
-      <iframe name="result" title="Resultat" width="100%" height="600" style="border: none;"></iframe>
-    </section>
-
-
-  
+<iframe class="calculate-result" name="result" title="Grocery calculation result" height="650" style="display: block; width: 100%; box-sizing: border-box;"></iframe>
   </main>
 </body>
 </html>

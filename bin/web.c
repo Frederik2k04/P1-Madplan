@@ -71,6 +71,7 @@ printf("button:hover { background-color: #388E3C; }\n");
 printf(".bund { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background-color: white; border-top: 1px solid #e2eadd; }\n");
 printf(".back { position: fixed; bottom: 10px; left: 10px; }\n");
 printf(".next { position: fixed; bottom: 10px; right: 10px; }\n");
+printf(".guide-image { width: 100%%; max-width: 420px; aspect-ratio: 1; margin: 0 0 16px; background-repeat: no-repeat; }\n");
 printf("</style>\n");
 printf("<div class='bund'></div>\n");
 
@@ -151,6 +152,21 @@ if (step == 4) {
     printf("<h2>%s</h2>\n", recipes[recipe_id].name);
     printf("<h3>Step %d of %d</h3>\n", guide_step, recipes[recipe_id].instruction_count);
     printf("<p>%s</p>\n", recipes[recipe_id].instructions[guide_step]);
+
+    static const int illustrated_steps[] = {0, 6, 5, 6, 6, 4};
+    if (recipe_id < (int)(sizeof illustrated_steps / sizeof illustrated_steps[0])
+        && guide_step <= illustrated_steps[recipe_id]) {
+        int columns = recipe_id == 5 ? 2 : 3;
+        int cell = guide_step - 1;
+        int horizontal = (cell % columns) * 100 / (columns - 1);
+        int vertical = (cell / columns) * 100;
+
+        /* Show only the current cell from the recipe's illustration sheet. */
+        printf("<div class='guide-image' aria-hidden='true' "
+               "style='background-image: url(/web/images/kok-broccoli/recipe-%d.png); "
+               "background-size: %d%% 200%%; background-position: %d%% %d%%;'></div>\n",
+               recipe_id, columns * 100, horizontal, vertical);
+    }
 
     printf("<form action='/cgi-bin/mealplan.cgi'>\n");
     print_hidden(recipe_id, people, budget_kr, include_spices);

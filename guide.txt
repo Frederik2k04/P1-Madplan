@@ -3,7 +3,7 @@ Dette er guiden til hvordan man starter programmet med cmake
 
 For at bygge projektetet med cmake starter man med at cd ind til projektet. Nedeunder er min som eksempel
 Trin 1:
-cd "/Users/freddyos/Library/CloudStorage/OneDrive2-AalborgUniversitet/AAU/1 semester/Software Hold 2026/P1/produkt"
+cd "/Users/freddyos/Library/CloudStorage/OneDrive2-AalborgUniversitet/AAU/1 semester/Software Hold 2026/P1/produkt/p1-madplan"
 
 
 Så for faktisk at bygge projektet mappen skriver man

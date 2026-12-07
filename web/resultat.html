@@ -53,29 +53,7 @@
         <button type="submit">Calculate</button>
       </form>
     </section>
-<iframe class="calculate-result" name="result" title="Grocery calculation result" height="650" style="display: block; width: 100%; box-sizing: border-box;"></iframe>
+    <iframe name="result" title="Grocery calculation result" height="650" style="display: block; width: 100%; box-sizing: border-box;"></iframe>
   </main>
-  <script>
-    const resultFrame = document.querySelector('.calculate-result');
-    let guideObserver;
-
-    resultFrame.addEventListener('load', () => {
-      guideObserver?.disconnect();
-      resultFrame.style.height = '';
-
-      const guide = resultFrame.contentDocument?.querySelector('.recipe-guide');
-      if (!guide) return;
-
-      const bodyStyle = resultFrame.contentWindow.getComputedStyle(guide.ownerDocument.body);
-      const bottomPadding = parseFloat(bodyStyle.paddingBottom);
-      const frameBorder = resultFrame.clientTop * 2;
-
-      guideObserver = new ResizeObserver(() => {
-        const contentBottom = guide.offsetTop + guide.offsetHeight;
-        resultFrame.style.height = `${contentBottom + bottomPadding + frameBorder}px`;
-      });
-      guideObserver.observe(guide);
-    });
-  </script>
 </body>
 </html>

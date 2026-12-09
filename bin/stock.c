@@ -75,7 +75,6 @@ int main(void)
         }
     }
 
-    printf("</ul>\n");
 
     return 0;
         }

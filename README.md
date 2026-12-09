@@ -1,66 +1,45 @@
-# Meal planner
+# Meal Planner
 
-P1 project, 1st semester. A small C program for the terminal. You pick a recipe and a budget, and it tells you what the groceries cost in 3 stores.
+Our P1 project from the 1st semester of Software at AAU. You pick a recipe, say how many people are eating and what your budget is. The program then subtracts what you already have at home and tells you what the rest costs in 3 stores.
 
-## Run it
+## How to run it
 
-You need CMake and a C compiler. Run this in the terminal from this folder (the one with `CMakeLists.txt` in it). It builds the program and starts it:
+You need CMake and a C compiler. Open a terminal in this folder (the one with `CMakeLists.txt`) and run:
 
 ```
 cmake -S . -B build; cmake --build build --target run
 ```
 
-It has to be run from this folder, or the program cant find the data files. It is the same on Mac and Windows.
+It has to be started from this folder, otherwise it can't find the files in `data/`.
 
-## Web version
+## The web version
 
-Run this in the terminal from the project folder:
+Run this from the same folder:
 
 ```
 cmake -S . -B build; cmake --build build --target web
 ```
 
-Then open `http://localhost:8000/web/index.html` in the browser. Close the terminal (or press Ctrl+C) to stop the server. The web version needs Python 3.0 to 3.14.
+Then open `http://localhost:8000/web/index.html` in your browser. Press Ctrl+C in the terminal to stop it.
 
-Input is limited in this version: there is no home storage in the calculation yet, and no replacements.
 
-## How to use it
+## What it asks you
 
-The program asks for:
+1. Which recipe (1-5)
+2. How many people are eating (1-100)
+3. Your budget in DKK
+4. If you need to buy spices
+5. If you want to swap any ingredients
+6. How much of each ingredient you already have
+7. Which store you want to shop in
 
-- recipe number (1-5)
-- how many people are eating (1-100)
-- budget in DKK (0-10000)
-- if you need to buy spices (1 = yes, 0 = no)
-- how much of each item you already have at home
-- store number (1-3)
+Type 0 to quit. If you type something wrong, it just asks again. At the end you get the shopping list and the steps for the recipe.
 
-Type 0 to quit. If you type something that is not a valid answer, it just asks again. If a store is missing a price you cant choose it.
+## Folders
 
-Then it prints the shopping list and the steps for the recipe.
+- `bin/` has the programs: `main.c` is the terminal version, `web.c` and `stock.c` are used by the web version
+- `lib/` has the code they share (loading data, prices, recipes and input)
+- `data/` has the text files with stores, items, prices and recipes
+- `web/` has the HTML pages and the CSS
 
-## Files
-
-The folders are set up like the CMake examples from the course:
-
-- `bin/` - the programs (the ones with a `main`)
-  - `main.c` - the terminal program
-  - `web.c` - calculates the result for the web version
-  - `stock.c` - saves the home storage for the web version
-- `lib/` - the code the programs share
-  - `catalog.c` - loads stores, items and prices
-  - `price.c` - calculates prices, shows the comparison and the shopping list
-  - `recipes.c` - loads and shows the recipes
-  - `terminal.c` - reading input and choosing recipe/store
-  - `include/functions.h` - declarations and structs
-- `data/` - the text files the program reads
-- `web/` - the pages for the web version
-
-## Data
-
-The data is in text files in `data/` (stores, items, prices, recipes, ingredients, instructions, replacements and address). The prices are made up by us, they are not real shelf prices. Prices are in øre.
-
-## Known problems
-
-- only tested on Mac
-- if a data file is wrong it just says which line and stops
+The prices are made up by us and are saved in øre, so 12,95 DKK is written as 1295.

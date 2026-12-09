@@ -71,6 +71,20 @@ printf("button:hover { background-color: #388E3C; }\n");
 printf(".bund { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background-color: white; border-top: 1px solid #e2eadd; }\n");
 printf(".back { position: fixed; bottom: 10px; left: 10px; }\n");
 printf(".next { position: fixed; bottom: 10px; right: 10px; }\n");
+printf("body:has(.continue-actions) { padding-bottom: 90px; }\n");
+printf("body:has(.continue-actions) .bund { height: 80px; }\n");
+printf(".continue-actions { position: fixed; right: 10px; bottom: 10px; max-width: calc(100%% - 105px); text-align: right; }\n");
+printf(".continue-actions h3 { margin: 0 0 8px; font-size: 16px; }\n");
+printf(".continue-actions form { margin: 0 0 0 8px; }\n");
+printf("body:has(.recipe-guide) { padding: 10px; }\n");
+printf("body:has(.recipe-guide) .bund { display: none; }\n");
+printf(".recipe-guide { display: flex; align-items: center; gap: 20px; max-width: 720px; margin: 0 auto; }\n");
+printf(".guide-copy { flex: 1; min-width: 0; }\n");
+printf(".guide-copy h2, .guide-copy h3 { margin: 0 0 8px; }\n");
+printf(".guide-image { flex-shrink: 0; width: 38%%; max-width: 260px; aspect-ratio: 1; }\n");
+printf(".guide-text { margin: 0 0 14px; font-size: 22px; }\n");
+printf(".recipe-guide .back, .recipe-guide .next { position: static; }\n");
+printf("@media (max-width: 440px) { .recipe-guide { flex-direction: column; align-items: flex-start; gap: 12px; } .guide-image { width: 100%%; } }\n");
 printf("</style>\n");
 printf("<div class='bund'></div>\n");
 
@@ -147,9 +161,11 @@ if (step == 4) {
         guide_step = 1;
     }
 
+    printf("<main class='recipe-guide'>\n");
+    printf("<div class='guide-copy'>\n");
     printf("<h2>%s</h2>\n", recipes[recipe_id].name);
     printf("<h3>Step %d of %d</h3>\n", guide_step, recipes[recipe_id].instruction_count);
-    printf("<p>%s</p>\n", recipes[recipe_id].instructions[guide_step]);
+    printf("<p class='guide-text'>%s</p>\n", recipes[recipe_id].instructions[guide_step]);
 
     printf("<form action='/cgi-bin/mealplan.cgi'>\n");
     print_hidden(recipe_id, people, budget_kr, include_spices);
@@ -176,7 +192,12 @@ if (step == 4) {
         printf("<p><b>Enjoy your meal!</b></p>\n");
         printf("<p><a href='/web/resultat.html' target='_top'>New calculation</a></p>\n");
     }
+    printf("</div>\n");
 
+    printf("<img class='guide-image' src='/web/images/kok-broccoli/recipe-%d-step-%d.png' alt=''>\n",
+           recipe_id, guide_step);
+
+    printf("</main>\n");
     return 0;
 }
 
@@ -286,6 +307,7 @@ if (step == 3) {
     printf("<button class='back'>Back</button>\n");
     printf("</form>\n");
 
+    printf("<div class='continue-actions'>\n");
     printf("<h3>Do you want to continue?</h3>\n");
     printf("<form action='/cgi-bin/mealplan.cgi'>\n");
     print_hidden(recipe_id, people, budget_kr, include_spices);
@@ -297,6 +319,7 @@ if (step == 3) {
     printf("<form action='/web/resultat.html' target='_top'>\n");
     printf("<button>No</button>\n");
     printf("</form>\n");
+    printf("</div>\n");
         }
 
 return 0;

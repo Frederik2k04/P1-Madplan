@@ -11,4 +11,4 @@ set_target_properties(web_cgi PROPERTIES OUTPUT_NAME mealplan)
 set_target_properties(stock_cgi PROPERTIES OUTPUT_NAME stock)
 set_target_properties(web_cgi stock_cgi PROPERTIES
     SUFFIX ".cgi"
-    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/cgi-bin)
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/cgi-bin$<0:>")

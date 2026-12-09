@@ -111,7 +111,6 @@ found = sscanf(getenv("QUERY_STRING"),"recipe=%d&people=%d&budget=%d&spices=%d%n
         return 0;
             }
     if (recipe_id < 1 || recipe_id > MAX_RECIPES || recipes[recipe_id].loaded == 0) {
-        printf("<p>The recipe does not exist.</p>\n");
         return 0;
             }
     if (people < 1|| people > 100) {

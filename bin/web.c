@@ -250,10 +250,7 @@ if (step == 2) {
 
     printf("<h3>Choose a store</h3>\n");
     printf("<form action='/cgi-bin/mealplan.cgi'>\n");
-    printf("<input type='hidden' name='recipe' value='%d'>\n", recipe_id);
-    printf("<input type='hidden' name='people' value='%d'>\n", people);
-    printf("<input type='hidden' name='budget' value='%d'>\n", budget_kr);
-    printf("<input type='hidden' name='spices' value='%d'>\n", include_spices);
+    print_hidden(recipe_id, people, budget_kr, include_spices);
     printf("<input type='hidden' name='step' value='3'>\n");
     printf("<select name='store'>\n");
 
